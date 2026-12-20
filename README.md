@@ -14,25 +14,7 @@
 
 
 
-<br>
 
-
-
-!\[Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge\&logo=python\&logoColor=white)
-
-!\[Flask](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge\&logo=flask\&logoColor=white)
-
-!\[Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)
-
-!\[Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestrated-326CE5?style=for-the-badge\&logo=kubernetes\&logoColor=white)
-
-!\[Helm](https://img.shields.io/badge/Helm-Packaged-0F1689?style=for-the-badge\&logo=helm\&logoColor=white)
-
-!\[Argo CD](https://img.shields.io/badge/Argo%20CD-GitOps-EF7B4D?style=for-the-badge\&logo=argo\&logoColor=white)
-
-!\[GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)
-
-!\[GHCR](https://img.shields.io/badge/GHCR-Image%20Registry-181717?style=for-the-badge\&logo=github\&logoColor=white)
 
 
 
