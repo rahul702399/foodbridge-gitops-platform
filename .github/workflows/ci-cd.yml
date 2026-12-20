@@ -1,19 +1,16 @@
-
 name: FoodBridge CI/CD
 
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
@@ -43,7 +40,6 @@ jobs:
     name: Build and Push Docker Image
     needs: test
     runs-on: ubuntu-latest
-
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
@@ -66,3 +62,66 @@ jobs:
         run: |
           docker push ghcr.io/rahul702399/foodbridge:${{ github.sha }}
           docker push ghcr.io/rahul702399/foodbridge:latest
+
+  update-gitops:
+    name: Update Helm Image Tag
+    needs: docker
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update Helm values
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import os
+
+          path = "helm/foodbridge/values.yaml"
+          image_tag = os.environ["IMAGE_TAG"]
+
+          with open(path, "r") as file:
+              lines = file.readlines()
+
+          in_image = False
+          updated = False
+
+          for index, line in enumerate(lines):
+              if line.startswith("image:"):
+                  in_image = True
+                  continue
+
+              if in_image and line.strip() and not line.startswith((" ", "\t", "#")):
+                  in_image = False
+
+              if in_image and line.lstrip().startswith("tag:"):
+                  indent = line[:len(line) - len(line.lstrip())]
+                  lines[index] = f'{indent}tag: "{image_tag}"\n'
+                  updated = True
+                  break
+
+          if not updated:
+              raise SystemExit("Could not find image.tag in Helm values.yaml")
+
+          with open(path, "w") as file:
+              file.writelines(lines)
+
+          print(f"Updated Helm image tag to: {image_tag}")
+          PY
+
+      - name: Commit and push GitOps update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add helm/foodbridge/values.yaml
+
+          if git diff --cached --quiet; then
+            echo "No Helm changes to commit."
+          else
+            git commit -m "chore(gitops): deploy image ${GITHUB_SHA}"
+            git push origin HEAD:main
+          fi
