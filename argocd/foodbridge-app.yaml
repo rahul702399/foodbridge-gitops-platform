@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: foodbridge
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/rahul702399/foodbridge-gitops-platform.git
+    targetRevision: main
+    path: helm/foodbridge
+    helm:
+      releaseName: foodbridge
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: foodbridge
