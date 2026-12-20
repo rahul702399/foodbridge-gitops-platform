@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>NGO Donation Portal</h1>
+<p>Browse donations and accept available food pickups.</p>
+
+<div class="cards">
+{% for d in items %}
+    <div class="panel">
+        <span class="status">{{ d.status }}</span>
+        <h2>{{ d.food }}</h2>
+        <p><b>Donor:</b> {{ d.donor }}</p>
+        <p><b>Meals:</b> {{ d.meals }}</p>
+        <p><b>Location:</b> {{ d.location }}</p>
+        <p><b>Pickup deadline:</b> {{ d.deadline }}</p>
+
+        {% if d.status == "Available" %}
+        <form method="POST" action="/accept/{{ d.id }}">
+            <input name="ngo" required placeholder="NGO name">
+            <button type="submit">Accept Donation</button>
+        </form>
+        {% else %}
+        <p><b>NGO:</b> {{ d.ngo }}</p>
+        {% endif %}
+    </div>
+{% else %}
+    <p>No donations yet. Submit a donation first.</p>
+{% endfor %}
+</div>
+{% endblock %}

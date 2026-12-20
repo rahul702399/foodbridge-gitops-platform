@@ -1,0 +1,25 @@
+replicaCount: 1
+
+image:
+  repository: foodbridge
+  tag: "1.0"
+  pullPolicy: Never
+
+service:
+  name: foodbridge-service
+  type: NodePort
+  port: 80
+  targetPort: 5000
+  nodePort: 30080
+
+persistence:
+  existingClaim: foodbridge-pvc
+  mountPath: /app/instance
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "256Mi"

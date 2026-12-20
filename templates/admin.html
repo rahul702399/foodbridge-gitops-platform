@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Monitor food donations and manage collection status.</p>
+
+<div class="panel table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Donor</th>
+            <th>Food</th>
+            <th>Meals</th>
+            <th>NGO</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for d in items %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.donor }}</td>
+            <td>{{ d.food }}</td>
+            <td>{{ d.meals }}</td>
+            <td>{{ d.ngo or "-" }}</td>
+            <td>{{ d.status }}</td>
+            <td>
+                {% if d.status == "Accepted" %}
+                <form method="POST" action="/complete/{{ d.id }}">
+                    <button>Complete</button>
+                </form>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7">No donations available.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">FOOD RESCUE PLATFORM</span>
+    <h1>Good food should never go to waste.</h1>
+    <p>Connecting food donors with NGOs to rescue surplus meals
+       and support communities.</p>
+    <div class="actions">
+        <a class="btn" href="/donate">Donate Food</a>
+        <a class="btn secondary" href="/donations">Find Donations</a>
+    </div>
+</section>
+
+<h2>Platform Impact</h2>
+<div class="stats">
+    <div class="stat"><strong>{{ total }}</strong>Total Donations</div>
+    <div class="stat"><strong>{{ available }}</strong>Available</div>
+    <div class="stat"><strong>{{ completed }}</strong>Completed</div>
+    <div class="stat"><strong>{{ meals }}</strong>Meals Rescued</div>
+</div>
+{% endblock %}

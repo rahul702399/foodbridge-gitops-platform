@@ -1,0 +1,7 @@
+FoodBridge Helm chart deployed.
+
+Access the application:
+minikube -p gitops-lab service foodbridge-service -n foodbridge
+
+Check pods:
+kubectl get pods -n foodbridge

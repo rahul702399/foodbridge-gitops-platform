@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Donate Surplus Food</h1>
+<p>Enter the details of your available food donation.</p>
+
+<form method="POST" class="panel">
+    <label>Donor / Restaurant Name</label>
+    <input name="donor" required placeholder="Restaurant name">
+
+    <label>Food Description</label>
+    <input name="food" required placeholder="Rice, dal, chapati">
+
+    <label>Number of Meals</label>
+    <input type="number" name="meals" min="1" required>
+
+    <label>Pickup Location</label>
+    <input name="location" required placeholder="Pickup address">
+
+    <label>Pickup Deadline</label>
+    <input type="datetime-local" name="deadline" required>
+
+    <button type="submit">Submit Donation</button>
+</form>
+{% endblock %}
