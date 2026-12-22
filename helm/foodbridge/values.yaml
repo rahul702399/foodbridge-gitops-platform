@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/rahul702399/foodbridge
-  tag: "47fc07c97e2b1cee6880cdab9f34dee90f06d89e"
+  tag: "66610382b1a88d3d73a893733f2615652c6ad161"
   pullPolicy: Always
 
 service:
