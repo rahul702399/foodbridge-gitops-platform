@@ -1126,6 +1126,31 @@ Through this project, I gained practical, hands-on experience with:
 
 
 
+---
+
+## 📊 Monitoring and Observability
+
+FoodBridge uses Prometheus and Grafana for Kubernetes monitoring.
+
+### Monitoring Stack
+- Prometheus – Metrics collection and querying
+- Grafana – CPU, RAM and pod dashboards
+- Alertmanager – Alert management
+- Node Exporter – Node metrics
+- Kube State Metrics – Kubernetes resource metrics
+
+### Custom Alerts
+- FoodBridgePodNotReady – Pod unavailable for 2 minutes
+- FoodBridgeHighCPU – CPU above 400m for 5 minutes
+- FoodBridgeHighMemory – Memory above 200 MiB for 5 minutes
+
+### Verification
+```bash
+kubectl get pods -n monitoring
+kubectl get prometheusrules -n monitoring
+kubectl get applications -n argocd
+
+
 \## 🔗 Project Links
 
 
@@ -1143,22 +1168,4 @@ Through this project, I gained practical, hands-on experience with:
 \---
 
 
-
-<div align="center">
-
-
-
-\### 🍱 \*\*FoodBridge: Rescue Food, Feed Communities.\*\*
-
-
-
-\*Built as a hands-on DevOps and GitOps learning project.\*
-
-
-
-⭐ If you like this project, give it a star on GitHub! ⭐
-
-
-
-</div>
 
